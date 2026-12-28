@@ -1,0 +1,24 @@
+<!doctype html>
+<html data-theme="dark" lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0f1115" />
+    <meta
+      name="description"
+      content="Rent Amharic and English fiction, non-fiction, self-improvement and psychology books at ASTU."
+    />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <script>
+      try {
+        const saved = localStorage.getItem("natshelf_theme");
+        if (saved === "clean") document.documentElement.dataset.theme = "clean";
+      } catch {}
+    </script>
+    <title>NatShelf – Amharic and English Book Rentals</title>
+  </head>
+  <body class="bg-background text-text">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

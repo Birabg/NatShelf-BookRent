@@ -1,0 +1,519 @@
+@import "./themes.css";
+@import "./covers.css";
+@import "./shelf.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply font-sans bg-background text-text antialiased;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold text-primary;
+    line-height: 1.18;
+    letter-spacing: -0.035em;
+  }
+  h1,
+  h2,
+  h3,
+  p,
+  td,
+  dd,
+  [role="alert"] {
+    overflow-wrap: anywhere;
+  }
+  label,
+  input,
+  select,
+  textarea,
+  fieldset {
+    min-width: 0;
+  }
+  input,
+  select,
+  textarea {
+    accent-color: rgb(var(--accent));
+  }
+  input[type="date"] {
+    display: block;
+    appearance: none;
+    min-height: 46px;
+  }
+  input::-webkit-date-and-time-value {
+    text-align: left;
+  }
+  :focus-visible {
+    outline: 3px solid rgb(var(--accent));
+    outline-offset: 3px;
+  }
+  ::selection {
+    background-color: #dbeafe;
+    color: #1f242c;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+@layer components {
+  .wrap {
+    width: min(1220px, 87%);
+    margin-inline: auto;
+  }
+  .wordmark {
+    @apply inline-flex items-center gap-2 font-display text-primary font-bold;
+    font-size: 1.85rem;
+    letter-spacing: -0.055em;
+  }
+  .wordmark img {
+    width: 1.42em;
+  }
+  .main-nav a {
+    @apply relative py-2.5 text-[.95rem] font-semibold transition-colors hover:text-accent;
+  }
+  .main-nav a[aria-current] {
+    @apply text-accent;
+  }
+  .main-nav a[aria-current]::after {
+    content: "";
+    @apply absolute bottom-0 left-1/2 w-6 -translate-x-1/2 rounded-full bg-accent;
+    height: 2px;
+  }
+  .input {
+    @apply w-full rounded-lg border border-text-muted/30 bg-surface text-text px-3.5 py-2.5 text-base font-normal outline-none transition placeholder:text-text-muted/90 focus:border-primary focus:ring-4 focus:ring-primary/10;
+  }
+  .btn,
+  .btn2 {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-[.95rem] font-semibold transition active:scale-[.98] disabled:cursor-not-allowed disabled:border-border disabled:bg-border disabled:text-text-muted;
+  }
+  .btn {
+    @apply min-h-12 bg-primary px-6 py-3 text-on-primary;
+  }
+  .btn2 {
+    @apply border border-border bg-surface px-5 py-2.5 text-sm text-text hover:border-primary/60 hover:text-primary;
+  }
+  .text-link {
+    @apply inline-flex items-center justify-center gap-2 text-[.95rem] font-bold text-accent underline-offset-4 hover:underline;
+  }
+  .section-heading {
+    font-size: clamp(1.8rem, 3vw, 2.45rem);
+  }
+  .page-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+  .panel {
+    @apply border border-border bg-surface p-5 sm:p-8;
+  }
+  .page-shell {
+    @apply wrap py-9 md:py-14;
+  }
+  .form-shell {
+    @apply mx-auto w-full max-w-[31rem] px-4 py-8 sm:py-14;
+  }
+  .form-heading {
+    @apply mb-2 text-[1.9rem] sm:text-[2.15rem];
+  }
+  .icon-tile {
+    @apply mb-5 inline-flex h-12 w-12 items-center justify-center bg-accent/10 text-accent;
+  }
+  .preview::backdrop {
+    background: rgb(var(--overlay) / 0.55);
+  }
+  .drawer::backdrop {
+    background: rgb(var(--overlay) / 0.25);
+  }
+  .preview,
+  .drawer {
+    overscroll-behavior: contain;
+  }
+  .drawer[open] {
+    @apply flex;
+  }
+  .details-art {
+    background: linear-gradient(135deg, rgb(var(--gradient-end)), rgb(var(--border) / 0.5));
+  }
+  .status {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold capitalize;
+  }
+  .status::before {
+    content: "";
+    @apply h-1.5 w-1.5 rounded-full bg-current;
+  }
+  .status.pending {
+    @apply bg-warning/10 text-warning;
+  }
+  .status.confirmed {
+    @apply bg-primary/10 text-primary;
+  }
+  .status.active {
+    @apply bg-success/10 text-success;
+  }
+  .status.returned {
+    @apply bg-background text-text-muted;
+  }
+  .status.cancelled {
+    @apply bg-danger/10 text-danger;
+  }
+  @media (max-width: 1170px) {
+    .wrap {
+      width: 92%;
+    }
+  }
+  @media (max-width: 639px) {
+    .wrap {
+      width: calc(100% - 36px);
+    }
+    .wordmark {
+      font-size: 1.56rem;
+    }
+  }
+}
+.chat-widget.docked {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 50px;
+  height: 50px;
+}
+@media (max-width: 1023px) {
+  .chat-widget.docked {
+    position: relative;
+    inset: auto;
+    width: 42px;
+    height: 42px;
+  }
+  .chat-widget.docked button {
+    background: none;
+    color: rgb(var(--primary));
+    box-shadow: none;
+  }
+  .chat-widget.docked button svg {
+    width: 22px;
+  }
+}
+@media (max-width: 365px) {
+  .site-nav .wordmark {
+    font-size: 1.32rem;
+    gap: 5px;
+  }
+  .site-nav .chat-widget.docked {
+    width: 36px;
+  }
+}
+
+@layer components {
+  .admin-table thead {
+    @apply bg-gradient-end text-xs text-text-muted;
+  }
+  .admin-table td {
+    @apply border-border;
+  }
+  .admin-table tr {
+    @apply border-border;
+  }
+  .admin-table .actions button {
+    margin: 3px;
+    white-space: nowrap;
+  }
+  @media (min-width: 1024px) {
+    .admin-table {
+      @apply overflow-hidden rounded-xl border border-border bg-surface shadow-card;
+    }
+    .admin-table td {
+      max-width: 20rem;
+    }
+    .admin-table tbody tr:hover {
+      @apply bg-background;
+    }
+    .admin-table .actions,
+    .admin-table th:last-child {
+      text-align: right;
+    }
+  }
+  @media (max-width: 1023px) {
+    .admin-table table {
+      display: block;
+    }
+    .admin-table tbody {
+      @apply grid gap-4 sm:grid-cols-2;
+    }
+    .admin-table thead {
+      @apply sr-only;
+    }
+    .admin-table tbody tr {
+      @apply flex min-w-0 flex-col rounded-xl border border-border bg-surface p-4 shadow-card;
+    }
+    .admin-table tbody td {
+      @apply flex items-center justify-between gap-3 px-0 py-2;
+    }
+    .admin-table [data-label] {
+      text-align: right;
+    }
+    .admin-table [data-label]::before {
+      content: attr(data-label);
+      @apply shrink-0 font-sans text-xs font-semibold text-text-muted;
+    }
+    .admin-table .actions {
+      @apply mt-auto justify-end border-t pb-0 pt-3;
+    }
+    .admin-table .actions:empty {
+      display: none;
+    }
+  }
+}
+
+/* smooth feedback on every click and tap; :where() lets component styles win */
+@layer base {
+  :where(a, button, summary, select, [role="button"]) {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease,
+      box-shadow 0.2s ease, opacity 0.2s ease, scale 0.15s ease;
+  }
+  :where(a, button, summary, [role="button"]):not(:disabled):active {
+    scale: 0.97;
+  }
+}
+
+/* every main button: same water hover as the category row */
+:where(.btn, .btn2) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.btn::before,
+.btn2::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 110%;
+  left: -60%;
+  width: 220%;
+  aspect-ratio: 1;
+  border-radius: 42%;
+  pointer-events: none;
+  transition:
+    top 0.8s cubic-bezier(0.3, 0.6, 0.3, 1),
+    transform 1.6s ease-out;
+}
+.btn::before {
+  background: rgb(var(--primary-hover));
+}
+.btn2::before {
+  background: rgb(var(--accent) / 0.2);
+}
+.btn2.text-danger::before {
+  background: rgb(var(--danger) / 0.15);
+}
+@media (hover: hover) {
+  .btn:enabled:hover::before,
+  .btn2:enabled:hover::before,
+  a.btn:hover::before,
+  a.btn2:hover::before {
+    top: -30%;
+    transform: rotate(180deg);
+  }
+}
+.btn:enabled:active::before,
+.btn2:enabled:active::before,
+a.btn:active::before,
+a.btn2:active::before {
+  top: -30%;
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn::before,
+  .btn2::before {
+    transition: none;
+  }
+}
+
+/* smooth light / dark switch */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.6s;
+  animation-timing-function: ease-in-out;
+}
+
+/* menu slides and fades both ways */
+.drawer {
+  opacity: 0;
+  transform: translateX(110%);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    display 0.35s allow-discrete,
+    overlay 0.35s allow-discrete;
+}
+.drawer[open] {
+  opacity: 1;
+  transform: none;
+}
+.drawer::backdrop {
+  opacity: 0;
+  transition:
+    opacity 0.35s ease,
+    display 0.35s allow-discrete,
+    overlay 0.35s allow-discrete;
+}
+.drawer[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .drawer[open] {
+    opacity: 0;
+    transform: translateX(110%);
+  }
+  .drawer[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* account dropdown and books of a newly picked category */
+.pop-in {
+  animation: rise-in 0.25s ease-out;
+}
+.category-in {
+  animation: rise-in 0.45s ease-out;
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawer::backdrop {
+    transition: none;
+  }
+  .pop-in,
+  .category-in,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* menu links arrive one after another */
+.drawer[open] nav > * {
+  animation: rise-in 0.4s ease-out backwards;
+}
+.drawer[open] nav > :nth-child(2) { animation-delay: 0.06s; }
+.drawer[open] nav > :nth-child(3) { animation-delay: 0.12s; }
+.drawer[open] nav > :nth-child(4) { animation-delay: 0.18s; }
+.drawer[open] nav > :nth-child(n + 5) { animation-delay: 0.24s; }
+
+/* booking celebration */
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+}
+.confetti i {
+  position: absolute;
+  top: -16px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  animation: confetti-fall ease-in forwards;
+}
+@keyframes confetti-fall {
+  to {
+    transform: translate(var(--drift), 105vh) rotate(720deg);
+    opacity: 0.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+  .drawer[open] nav > * {
+    animation: none;
+  }
+}
+
+/* success mark: ring draws, check follows, then a pop and a ripple */
+.success-mark {
+  position: relative;
+  display: block;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  color: rgb(var(--success));
+  animation: mark-pop 0.45s 0.9s ease-out;
+}
+.success-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  animation: mark-ripple 0.9s 1s ease-out 2;
+}
+.success-mark svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.success-mark circle,
+.success-mark path {
+  stroke-dasharray: 1;
+  animation: mark-draw 0.6s ease-out backwards;
+}
+.success-mark path {
+  animation-duration: 0.4s;
+  animation-delay: 0.55s;
+}
+@keyframes mark-draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+}
+@keyframes mark-pop {
+  50% {
+    transform: scale(1.18);
+  }
+}
+@keyframes mark-ripple {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .success-mark,
+  .success-mark::after,
+  .success-mark circle,
+  .success-mark path {
+    animation: none;
+  }
+}
