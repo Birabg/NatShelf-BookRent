@@ -80,7 +80,7 @@
   background: rgb(var(--surface));
   color: rgb(var(--text));
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   box-shadow: 0 6px 18px -8px rgb(var(--overlay) / 0.45);
   transition: background-color 0.2s, color 0.2s;

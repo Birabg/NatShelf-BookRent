@@ -360,7 +360,7 @@ export function Navbar({ path, locked }) {
           </div>
           <nav
             aria-label="Mobile"
-            className="mb-3 grid gap-0.5 border-b border-border pb-3 text-sm font-semibold [&>a]:rounded-lg [&>a]:px-3 [&>a]:py-2.5 [&>a[aria-current]]:bg-accent/10 [&>a[aria-current]]:text-accent"
+            className="mb-3 grid gap-0.5 border-b border-border pb-3 text-sm font-medium [&>a]:rounded-lg [&>a]:px-3 [&>a]:py-2.5 [&>a[aria-current]]:bg-accent/10 [&>a[aria-current]]:text-accent"
           >
             {links}
           </nav>
