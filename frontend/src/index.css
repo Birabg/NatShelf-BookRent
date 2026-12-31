@@ -1,6 +1,7 @@
 @import "./themes.css";
 @import "./covers.css";
 @import "./shelf.css";
+@import "./nav.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -205,10 +206,6 @@
   }
 }
 @media (max-width: 365px) {
-  .site-nav .wordmark {
-    font-size: 1.32rem;
-    gap: 5px;
-  }
   .site-nav .chat-widget.docked {
     width: 36px;
   }
